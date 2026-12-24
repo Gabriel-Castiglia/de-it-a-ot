@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/rt-ajuste.service - aplica el ajuste en cada arranque
+[Unit]
+Description=Ajuste de tiempo real en tiempo de ejecución
+# después de la red (no garantiza que una tarjeta física ya exista) y del servicio que
+# sostiene cpu_dma_latency, que el verificador busca
+After=network.target rt-cpu-dma-latency.service
+# el MainDevice arranca con la máquina ya ajustada
+Before=maindevice.service
+[Service]
+# corre una vez y termina
+Type=oneshot
+# pero queda "active", así se ve que corrió
+RemainAfterExit=yes
+# de aquí sale CPU_RT, la CPU que se revisa
+EnvironmentFile=/etc/rt-ajuste.conf
+ExecStart=/usr/local/sbin/10_rt_aplicar.sh
+# verificar y dejarlo en el journal (con CPU_RT vacía sale con error: no hay qué revisar)
+ExecStartPost=/usr/local/sbin/10_rt_revisar.sh ${CPU_RT}
+[Install]
+WantedBy=multi-user.target

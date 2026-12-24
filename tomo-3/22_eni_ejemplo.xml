@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-only -->
+<!-- Copyright (C) 2026 M. Gabriel Castiglia -->
+<!-- 22_eni_ejemplo.xml: un ENI reducido a mano, con la forma de uno real (capítulo 7).
+     Dos servos, sin la mayoría de los comandos que genera un configurador.
+     <Master> y <Slave> son los nombres fijos del esquema de la ETG: describen el MainDevice
+     y cada SubDevice. Los números van en decimal, como los escribe un configurador. -->
+<EtherCATConfig>
+  <Config>
+    <!-- El MainDevice: aquí solo su nombre -->
+    <Master><Info><Name>MainDevice embebido</Name></Info></Master>
+    <!-- SubDevice 1: identidad, dirección fija (1001) y tamaño de los datos de proceso -->
+    <Slave>
+      <Info><Name>Servo eje 1</Name><PhysAddr>1001</PhysAddr>
+            <VendorId>0</VendorId><ProductCode>65537</ProductCode></Info>
+      <!-- Send = salidas (72 bits), Recv = entradas (184 bits), vistas desde el MainDevice -->
+      <ProcessData><Send><BitLength>72</BitLength></Send><Recv><BitLength>184</BitLength></Recv></ProcessData>
+      <!-- Comandos de inicio a registros del ESC. Transition: IP = Init -> Pre-Op, PS = Pre-Op -> Safe-Op.
+           Cmd 2 = APWR (por posición), Cmd 5 = FPWR (por dirección fija). Ado = registro, Data = bytes. -->
+      <InitCmds>
+        <!-- 0x0120 (control AL) = 1: pedir Init -->
+        <InitCmd><Transition>IP</Transition><Cmd>2</Cmd><Ado>288</Ado><Data>0100</Data></InitCmd>
+        <!-- 0x0010 (dirección fija) = 0x03E9 = 1001 -->
+        <InitCmd><Transition>IP</Transition><Cmd>2</Cmd><Ado>16</Ado><Data>e903</Data></InitCmd>
+        <!-- 0x09A0 (período de SYNC0) = 0x0003D090 = 250 000 ns -->
+        <InitCmd><Transition>PS</Transition><Cmd>5</Cmd><Ado>2464</Ado><Data>90d00300</Data></InitCmd>
+        <!-- 0x0980-0x0981, 2 bytes: 0x0981 (activación) = 3: unidad cíclica y SYNC0 encendidas -->
+        <InitCmd><Transition>PS</Transition><Cmd>5</Cmd><Ado>2432</Ado><Data>0003</Data></InitCmd>
+        <!-- 0x0120 (control AL) = 4: pedir Safe-Op -->
+        <InitCmd><Transition>PS</Transition><Cmd>5</Cmd><Ado>288</Ado><Data>0400</Data></InitCmd>
+      </InitCmds>
+      <!-- Comandos de inicio de CoE: escrituras SDO por el buzón (Index y SubIndex en decimal) -->
+      <Mailbox><CoE><InitCmds>
+        <!-- 0x1C12 (asignación del RxPDO): vaciar, poner 0x1600 y dejar una entrada -->
+        <InitCmd><Transition>PS</Transition><Index>7186</Index><SubIndex>0</SubIndex>
+          <Data>00</Data></InitCmd>
+        <InitCmd><Transition>PS</Transition><Index>7186</Index><SubIndex>1</SubIndex>
+          <Data>0016</Data></InitCmd>
+        <InitCmd><Transition>PS</Transition><Index>7186</Index><SubIndex>0</SubIndex>
+          <Data>01</Data></InitCmd>
+        <!-- 0x6060 (modo de operación) = 8: CSP, posición cíclica sincronizada (capítulo 6) -->
+        <InitCmd><Transition>PS</Transition><Index>24672</Index><SubIndex>0</SubIndex>
+          <Data>08</Data></InitCmd>
+      </InitCmds></CoE></Mailbox>
+      <!-- DC: SYNC0 cada 250 000 ns. No corresponde al ciclo de 1 ms: el cargador lo avisa -->
+      <DC><CycleTime0>250000</CycleTime0></DC>
+    </Slave>
+    <!-- SubDevice 2: igual al 1, con la dirección 1002 y sin fijar el modo de operación -->
+    <Slave>
+      <Info><Name>Servo eje 2</Name><PhysAddr>1002</PhysAddr>
+            <VendorId>0</VendorId><ProductCode>65537</ProductCode></Info>
+      <ProcessData><Send><BitLength>72</BitLength></Send><Recv><BitLength>184</BitLength></Recv></ProcessData>
+      <InitCmds>
+        <InitCmd><Transition>IP</Transition><Cmd>2</Cmd><Ado>288</Ado><Data>0100</Data></InitCmd>
+        <InitCmd><Transition>IP</Transition><Cmd>2</Cmd><Ado>16</Ado><Data>ea03</Data></InitCmd>
+        <InitCmd><Transition>PS</Transition><Cmd>5</Cmd><Ado>2464</Ado><Data>90d00300</Data></InitCmd>
+        <InitCmd><Transition>PS</Transition><Cmd>5</Cmd><Ado>2432</Ado><Data>0003</Data></InitCmd>
+        <InitCmd><Transition>PS</Transition><Cmd>5</Cmd><Ado>288</Ado><Data>0400</Data></InitCmd>
+      </InitCmds>
+      <Mailbox><CoE><InitCmds>
+        <InitCmd><Transition>PS</Transition><Index>7186</Index><SubIndex>0</SubIndex>
+          <Data>00</Data></InitCmd>
+        <InitCmd><Transition>PS</Transition><Index>7186</Index><SubIndex>1</SubIndex>
+          <Data>0016</Data></InitCmd>
+        <InitCmd><Transition>PS</Transition><Index>7186</Index><SubIndex>0</SubIndex>
+          <Data>01</Data></InitCmd>
+      </InitCmds></CoE></Mailbox>
+      <DC><CycleTime0>250000</CycleTime0></DC>
+    </Slave>
+    <!-- El ciclo de la red, en microsegundos -->
+    <Cyclic><CycleTime>1000</CycleTime></Cyclic>
+  </Config>
+</EtherCATConfig>

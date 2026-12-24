@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/nic-sin-retencion@.service - una instancia por interfaz
+[Unit]
+Description=Sin retención de interrupciones en %i
+# existe solo mientras exista la interfaz
+BindsTo=sys-subsystem-net-devices-%i.device
+# y corre solo cuando aparece
+After=sys-subsystem-net-devices-%i.device
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/ethtool -C %i rx-usecs 0
+# la transmisión, si va aparte; el guion: si el driver no lo acepta, no es una falla
+ExecStart=-/usr/sbin/ethtool -C %i tx-usecs 0
+[Install]
+WantedBy=multi-user.target

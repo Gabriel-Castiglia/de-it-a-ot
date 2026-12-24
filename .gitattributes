@@ -1,0 +1,3 @@
+# Los guiones de bash fallan con finales de línea de Windows, y los .bat los necesitan.
+* text=auto eol=lf
+*.bat text eol=crlf

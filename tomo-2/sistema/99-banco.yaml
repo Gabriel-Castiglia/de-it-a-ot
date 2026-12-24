@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/netplan/99-banco.yaml   (YAML: la sangría con ESPACIOS es parte de la sintaxis)
+network:
+  version: 2
+  renderer: networkd          # quién aplica la configuración por debajo
+  ethernets:
+    eno1:                     # la tarjeta de la red de trabajo
+      dhcp4: false            # dirección fija, no pedirla por DHCP
+      addresses: [192.0.2.182/24]
+      routes:
+        - to: default
+          via: 192.0.2.1      # la puerta de enlace (capítulo 4 del tomo 1)
+      nameservers:            # el servidor DNS: sin él, apt no resuelve nombres
+        addresses: [192.0.2.1]
+      optional: true          # no demorar el arranque esperando a esta tarjeta
+    enp2s0:                   # puerto para un bus industrial: sin IP de ningún tipo
+      dhcp4: false
+      link-local: []          # ni siquiera las direcciones automáticas de enlace local
+      optional: true

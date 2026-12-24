@@ -1,0 +1,30 @@
+1	Log de ejemplo construido para el libro (estructura genérica; nombres y mensajes descriptivos)
+8	Contador de performance = 4990746094871
+39	Start:  Prueba de encapsulación ------------------------------
+41	  Start:  Comandos reservados
+120	  Start:  ListIdentity
+180	  End:  ListIdentity
+445	End:  Prueba de encapsulación
+447	Start:  Objeto Identity ----------------------------
+459	  Start:  Lectura de atributos
+1230	    Encapsulation Header 70 00 1E 00 02 00 01 12 00 00 00 00 F6 FF 09 00 00 00 00 00 00 00 00 00
+1232	    CIP Data  0E 03 20 01 24 01 30 19
+1236	    CIP Data  8E 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00
+1240	    CIP Data  0E 03 20 5D 24 01 30 02
+1244	    CIP Data  8E 00 05 00
+1248	    CIP Data  0E 03 20 5D 24 01 30 03
+1252	    CIP Data  8E 00 05 00
+1256	    CIP Data  0E 04 21 00 0F 01 24 01 30 01
+1260	    CIP Data  8E 00 05 00
+1264	    CIP Data  0E 04 21 00 10 01 24 01 30 01
+1268	    CIP Data  8E 00 05 00
+1269	    *** ERROR: éxito inesperado; el atributo 25 está declarado no implementado
+1290	  End:  Lectura de atributos
+1301	  Start:  Servicios comunes
+1388	  End:  Servicios comunes
+1390	End:  Objeto Identity
+25090	Start:  Objeto 0x01 con LFO ----------------------
+25102	  Start:  Lectura de atributos
+25171	    *** ERROR: éxito inesperado; el atributo 25 está declarado no implementado
+25190	  End:  Lectura de atributos
+25300	End:  Objeto 0x01 con LFO

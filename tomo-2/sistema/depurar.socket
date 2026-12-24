@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/depurar.socket
+[Socket]
+# el puerto donde se conecta el gdb de Eclipse; solo en la interfaz local:
+# desde la red no se llega, Eclipse entra por un túnel SSH
+ListenStream=127.0.0.1:2345
+# una instancia del servicio por cada conexión
+Accept=yes
+[Install]
+WantedBy=sockets.target

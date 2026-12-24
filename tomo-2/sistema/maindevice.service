@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# OJO: arranca el bus solo, en cada encendido y después de una caída (Restart).
+# El programa no debe habilitar ejes por su cuenta: eso lo ordena una persona.
+[Unit]
+Description=MainDevice EtherCAT
+# arrancar después de que la red esté lista
+After=network-online.target
+# y pedir que ese objetivo se active
+Wants=network-online.target
+
+[Service]
+# el proceso lanzado ES el servicio
+Type=simple
+ExecStart=/opt/maindevice/run-service.sh
+# si se cae, volver a arrancarlo...
+Restart=on-failure
+# ...esperando 5 segundos
+RestartSec=5
+# permitir prioridades de tiempo real hasta 99
+LimitRTPRIO=99
+# permitir bloquear toda la memoria (mlockall, hugepages)
+LimitMEMLOCK=infinity
+# lo que imprima va al journal
+StandardOutput=journal
+
+[Install]
+# engancharlo al arranque normal de consola
+WantedBy=multi-user.target

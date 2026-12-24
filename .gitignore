@@ -1,0 +1,12 @@
+# lo que se genera al compilar y al probar
+*.o
+*.d
+!*.d/
+*.so
+*.exe
+*.map
+*.pcap
+*.bin
+__pycache__/
+.venv/
+12_modulos/app

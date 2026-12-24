@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 M. Gabriel Castiglia
+# /etc/systemd/system/depurar@.service
+[Service]
+# OJO: cada conexión arranca el MainDevice, y como root: solo en banco y sin potencia
+WorkingDirectory=/home/operador/maindevice
+ExecStart=/usr/bin/gdbserver --once stdio ./maindevice
+# --once: terminar cuando el cliente se desconecta (si no, queda esperando con el
+#         proceso detenido detrás); stdio: la conexión llega por la entrada/salida
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
