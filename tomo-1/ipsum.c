@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Copyright (C) 2026 M. Gabriel Castiglia */
-/* archivo: ipsum.c - la suma de verificación del encabezado IPv4 del capítulo 2 */
+/* archivo: ipsum.c - la suma de verificación del encabezado IPv4 del capítulo 1 */
 #include <stdio.h>    /* printf                     */
 #include <stdint.h>   /* uint8_t, uint16_t, uint32_t */
 #include <stddef.h>   /* size_t                     */
@@ -22,7 +22,7 @@ static uint16_t suma_internet(const uint8_t *p, size_t n)
 
 int main(void)
 {
-    uint8_t h[20] = {                          /* el encabezado IPv4 del capítulo 2    */
+    uint8_t h[20] = {                          /* el encabezado IPv4 del capítulo 1    */
         0x45, 0x00, 0x00, 0x34, 0x1c, 0x46, 0x40, 0x00,
         0x40, 0x06, 0x00, 0x00,                /* offset 10-11: la suma, en 0 para calcular */
         0xc0, 0x00, 0x02, 0x01,                /* origen  192.0.2.1                    */

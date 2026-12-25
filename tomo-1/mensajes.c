@@ -55,7 +55,7 @@ static int recibir_mensaje(int s, char *txt, size_t cap)
     uint8_t cab[2];
     int r = recibir_exacto(s, cab, 2);                /* primero, los 2 bytes de largo */
     if (r <= 0) return r;
-    size_t n = ((size_t)cab[0] << 8) | cab[1];        /* armar el largo (capítulo 1)  */
+    size_t n = ((size_t)cab[0] << 8) | cab[1];        /* armar el largo (capítulo 2)  */
     if (n >= cap) return -1;                          /* no entra: mensaje inválido   */
     r = recibir_exacto(s, (uint8_t *)txt, n);         /* después, exactamente n bytes */
     if (r <= 0) return r;

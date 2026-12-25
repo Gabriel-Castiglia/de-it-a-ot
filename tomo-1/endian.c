@@ -63,7 +63,7 @@ int main(void)
     /* ¿En qué orden guarda los números ESTA máquina? Se guarda un 1 en 16 bits y se
        mira el primer byte de la variable: si es 1, el byte bajo está primero.
        Mirar los bytes con un puntero a uint8_t sí está permitido: es la excepción
-       a la regla de C sobre punteros de otro tipo (sección 1.5). */
+       a la regla de C sobre punteros de otro tipo (sección 2.5). */
     uint16_t x = 1;
     printf("esta CPU es %s-endian\n", *(uint8_t *)&x ? "little" : "big");
     return 0;

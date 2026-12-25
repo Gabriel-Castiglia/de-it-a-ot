@@ -27,7 +27,7 @@ struct subdevice {
     struct fmmu f[2]; int nf;     /* sus FMMU configuradas */
 };
 
-/* Lee y escribe enteros little-endian dentro de la trama (capítulo 1 del tomo 1). */
+/* Lee y escribe enteros little-endian dentro de la trama (capítulo 2 del tomo 1). */
 static uint16_t le16(const uint8_t *p) { return (uint16_t)(p[0] | p[1] << 8); }
 static void pon16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)v; p[1] = (uint8_t)(v >> 8); }
 static void pon32(uint8_t *p, uint32_t v) { for (int i = 0; i < 4; i++) p[i] = (uint8_t)(v >> 8 * i); }

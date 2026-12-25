@@ -29,7 +29,7 @@ int main(void)
     printf("CRC de \"123456789\" = 0x%08X (esperado 0xCBF43926)\n",
            (unsigned)crc32_ethernet(prueba, 9));        /* 9: sin el 0 final del texto */
 
-    /* La trama ARP del capítulo 1: 42 bytes útiles + 18 de relleno = 60 bytes. */
+    /* La trama ARP del capítulo 2: 42 bytes útiles + 18 de relleno = 60 bytes. */
     uint8_t trama[64] = {
         0xff,0xff,0xff,0xff,0xff,0xff, 0x00,0x00,0x5e,0x00,0x53,0x01, 0x08,0x06,  /* Ethernet */
         0x00,0x01, 0x08,0x00, 0x06, 0x04, 0x00,0x01,                              /* ARP...   */

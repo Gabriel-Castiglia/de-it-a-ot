@@ -47,7 +47,7 @@ int main(int argc, char *argv[])
     memset(t, 0xFF, 6);                               /* destino: broadcast           */
     memcpy(t + 6, ifr.ifr_hwaddr.sa_data, 6);         /* origen: mi MAC               */
     t[12] = 0x88; t[13] = 0xA4;                       /* EtherType EtherCAT           */
-    /* Desde aquí todo es little-endian (capítulo 1 del tomo 1).                    */
+    /* Desde aquí todo es little-endian (capítulo 2 del tomo 1).                    */
     t[14] = 14;   t[15] = 0x10;                       /* encabezado EtherCAT: largo 14,
                                                          tipo 1 en los 4 bits de arriba */
     t[16] = 0x07;                                     /* comando 7 = BRD, lectura a todos */

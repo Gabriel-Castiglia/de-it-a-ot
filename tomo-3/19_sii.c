@@ -14,7 +14,7 @@
 static uint8_t sii[TAM_MAX];
 static size_t  tam;                      /* bytes válidos en sii[]                  */
 
-/* Las palabras de la SII son de 16 bits y little-endian (capítulo 1 del tomo 1). */
+/* Las palabras de la SII son de 16 bits y little-endian (capítulo 2 del tomo 1). */
 static uint16_t palabra(size_t w)  { return (uint16_t)(sii[2 * w] | sii[2 * w + 1] << 8); }
 static uint32_t dpalabra(size_t w) { return palabra(w) | (uint32_t)palabra(w + 1) << 16; }
 static void poner16(size_t w, uint16_t v) { sii[2 * w] = v & 0xFF; sii[2 * w + 1] = v >> 8; }

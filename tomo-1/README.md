@@ -29,7 +29,7 @@ Cada archivo lleva dos renglones de licencia que el libro no imprime. Si el libr
 
 | Archivo | Sección | Qué hace | Cómo se compila |
 |---|---|---|---|
-| `endian.c` | 1.5 | Lee y escribe valores de 16 y 32 bits sin depender del orden de bytes de la CPU | `gcc -Wall -Wextra -O2 -o endian endian.c` |
+| `endian.c` | 2.5 | Lee y escribe valores de 16 y 32 bits sin depender del orden de bytes de la CPU | `gcc -Wall -Wextra -O2 -o endian endian.c` |
 | `crc32.c` | 3.9 | Calcula y verifica el FCS de una trama Ethernet | `gcc -Wall -Wextra -O2 -o crc32 crc32.c` |
 | `subred.c` | 4.3 | Calcula red, broadcast y rango de equipos de una dirección con prefijo | `gcc -Wall -Wextra -O2 -o subred subred.c` |
 | `ipsum.c` | 4.5 | Suma de verificación del encabezado IPv4 | `gcc -Wall -Wextra -O2 -o ipsum ipsum.c` |
